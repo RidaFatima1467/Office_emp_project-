@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>View All Employees</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+
+body{
+    background:#eef3f8;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Header */
+
+.header{
+    background:linear-gradient(135deg,#0d6efd,#1b4f9c);
+    color:white;
+    padding:35px;
+    border-radius:18px;
+    margin-top:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.header h2{
+    font-weight:700;
+}
+
+/* Table Card */
+
+.card-box{
+
+    background:white;
+    margin-top:30px;
+    border:none;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    overflow:hidden;
+}
+
+.card-header{
+
+    background:#0d6efd;
+    color:white;
+    padding:18px;
+    font-size:20px;
+    font-weight:600;
+}
+
+/* Table */
+
+.table{
+    margin-bottom:0;
+}
+
+.table thead{
+
+    background:#0d6efd;
+    color:white;
+}
+
+.table tbody tr{
+
+    transition:.3s;
+}
+
+.table tbody tr:hover{
+
+    background:#eef5ff;
+}
+
+.badge-count{
+
+    background:#198754;
+    font-size:15px;
+    padding:8px 15px;
+}
+
+/* Button */
+
+.btn-home{
+
+    border-radius:30px;
+    padding:10px 25px;
+    font-weight:600;
+}
+
+/* Footer */
+
+.footer{
+
+    text-align:center;
+    color:#6c757d;
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- Header -->
+
+<div class="header d-flex justify-content-between align-items-center">
+
+<div>
+
+<h2>
+<i class="bi bi-people-fill"></i>
+Employee Directory
+</h2>
+
+<p class="mb-0">
+Office Employee Management System
+</p>
+
+</div>
+
+<div>
+
+<span class="badge badge-count">
+Total Employees : {{ emps|length }}
+</span>
+
+</div>
+
+</div>
+
+<!-- Table -->
+
+<div class="card card-box">
+
+<div class="card-header">
+
+<i class="bi bi-table"></i>
+Employee Records
+
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-hover align-middle text-center">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>First Name</th>
+
+<th>Last Name</th>
+
+<th>Salary</th>
+<th>Bonus</th>
+<th>Phone Number</th>
+<th>Role</th>
+<th>Department</th>
+<th>Location</th>
+<th>Hire Date</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for emp in emps %}
+
+<tr>
+    <td>{{ emp.id }}</td>
+    <td>{{ emp.First_name }}</td>
+    <td>{{ emp.Last_name }}</td>
+    <td>{{ emp.Salary }}</td>
+    <td>{{ emp.Bonus }}</td>
+    <td>{{ emp.phone }}</td>
+    <td>{{ emp.role.name }}</td>
+    <td>{{ emp.dept.name }}</td>
+    <td>{{ emp.dept.location }}</td>
+    <td>{{ emp.hire_date|date:"M d, Y" }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+    <td colspan="10" class="text-center text-danger fw-bold py-4">
+        <i class="bi bi-exclamation-circle-fill"></i>
+        No Employees Found
+    </td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+
+</div>
+
+</div>
+
+<!-- Button -->
+
+<div class="text-center mt-4">
+
+<a href="/" class="btn btn-primary btn-home">
+
+<i class="bi bi-house-fill"></i>
+
+Back to Dashboard
+
+</a>
+
+</div>
+
+<div class="footer">
+
+<hr>
+
+© 2026 Office Employee Management System
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
